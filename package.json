@@ -1,0 +1,1 @@
+{"name":"chip-from-sand","private":true,"type":"module","scripts":{"test":"node test/all.mjs"}}

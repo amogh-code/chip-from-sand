@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chip from sand</title>
+<meta name="description" content="Flip two switches, then zoom out: a working computer made of 28,761 identical gates, running a game in front of you. Built by Amogh Sai Krishnan.">
+<meta property="og:title" content="Chip from sand"><meta property="og:description" content="Zoom from two switches to a working computer. Every gate is real, and you can break it.">
+<meta property="og:image" content="https://amogh-code.github.io/chip-from-sand/shots/chip.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1f4f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 5h10a11 11 0 0 1 0 22H4z' fill='%23c4122f'/%3E%3Ccircle cx='28' cy='16' r='3' fill='%23c4122f'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/routed-gothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app/style.css">
+<script type="module" src="app/main.js"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</head>
+<body class="hello">
+<canvas id="film"></canvas>
+<canvas id="ink" tabindex="0" aria-label="The chip. Drag to move, scroll or pinch to zoom, tap a part to see what it is."></canvas>
+
+<header>
+  <h1><button id="home" type="button">Chip from sand</button></h1>
+  <nav id="nav">
+    <button type="button" data-tab="play" data-touch>Play</button><button type="button" data-tab="build" data-touch>Build</button><button type="button" data-tab="break" data-touch>Break</button><button type="button" data-tab="prove" data-touch>Prove</button><button type="button" data-tab="know" data-touch>Know</button>
+  </nav>
+  <button id="lamp" type="button" data-touch aria-pressed="false" aria-label="Lights off" title="Lights off"><svg viewBox="0 0 24 24"><path d="M12 3v3M5 6l2 2M19 6l-2 2M8 14a4 4 0 1 1 8 0v2H8zM9 19h6"/></svg></button>
+</header>
+
+<section id="hello" aria-live="polite">
+  <p id="line">Flip both switches.</p>
+  <button class="key" id="ka" type="button" data-touch aria-pressed="false"><b>A</b><i></i></button>
+  <button class="key" id="kb" type="button" data-touch aria-pressed="false"><b>B</b><i></i></button>
+  <div id="bulb" aria-hidden="true"></div>
+  <button id="out" class="go" type="button" data-touch>Zoom out</button>
+</section>
+<div id="count" aria-live="polite"><b></b><span></span></div>
+
+<div id="ruler"></div>
+<div id="scale"><span></span></div><div id="note" aria-live="polite"></div>
+<div id="tag" hidden></div>
+
+<aside id="dock">
+  <div id="tv"><canvas id="screen" width="128" height="96" tabindex="0" aria-label="The computer's screen. Arrow keys to steer, space to fire."></canvas><div id="crash" hidden><b>It crashed.</b><button type="button" class="go" id="again" data-touch>Restart</button></div><span id="steer"></span><button type="button" id="snd" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9q3 3 0 6M18.500 6.500q5.500 5.500 0 11"/></svg></button></div>
+  <div class="tab" data-for="play">
+    <div id="carts"></div>
+    <div id="speed"><input id="pace" type="range" min="0" max="1000" value="1000" aria-label="Speed"><div class="ends"><button type="button" data-pace="0">One gate at a time</button><button type="button" data-pace="1000">Full speed</button></div></div>
+    <div id="ticker"><b></b><span></span></div>
+  </div>
+  <div class="tab" data-for="break" hidden>
+    <p class="big">Tap any gate to break it.</p>
+    <div id="health"><span></span><div><i></i></div></div>
+    <div class="row"><button type="button" class="go" id="ray" data-touch>Cosmic ray</button><button type="button" class="plain" id="fix" data-touch>Repair</button></div>
+  </div>
+  <div class="tab" data-for="prove" hidden>
+    <p class="big" id="verdict">46 official RISC-V tests.</p>
+    <div id="tiles"></div>
+    <div class="row"><button type="button" class="go" id="run" data-touch>Test this chip</button></div>
+  </div>
+</aside>
+
+<dialog id="work"></dialog>
+<dialog id="know">
+  <div class="sheet">
+    <button class="close" type="button" aria-label="Close" data-touch>×</button>
+    <now-you-know>
+      <p>One kind of gate, copied 28,761 times, is a whole computer.</p>
+      <p>Memory is just two gates listening to each other.</p>
+      <p>A program is a list of numbers that flips switches.</p>
+    </now-you-know>
+    <div id="more"></div>
+  </div>
+</dialog>
+<noscript>This needs JavaScript.</noscript>
+</body>
+</html>

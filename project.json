@@ -1,0 +1,66 @@
+{
+  "title": "Chip from sand",
+  "words": "Handmade computer",
+  "line": "Flip two switches, then zoom out until they are a whole computer playing a game.",
+  "section": "maths",
+  "wow": 3,
+  "play": "play.html",
+  "what": [
+    "A working computer built from 28,761 copies of one tiny gate, which you can zoom into, slow down, rebuild and break.",
+    "It is for anyone who uses computers every day and has never seen how one can think. It starts with two switches and never skips a step. The chip is a real 32-bit processor, so ordinary C programs run on it: a maze, snake, bricks, life, a donut and a fractal."
+  ],
+  "pictures": [
+    { "src": "shots/1.jpg", "say": "The whole chip, running" },
+    { "src": "shots/2.jpg", "say": "One gate, four transistors" },
+    { "src": "shots/3.jpg", "say": "Down to the atoms" },
+    { "src": "shots/4.jpg", "say": "Build a part" },
+    { "src": "shots/5.jpg", "say": "One broken gate" },
+    { "src": "shots/6.jpg", "say": "Lights off" }
+  ],
+  "use": [
+    "Flip both switches, then press Zoom out.",
+    "Pick a game. It plays itself until you press an arrow key or drag on its screen.",
+    "Pull the slider to one gate at a time. Each instruction is written out as it happens, and the wires that just moved turn dark.",
+    "Press Build and join gates with a finger. Every finished part goes into the real chip.",
+    "Press Break, then tap any gate, or send a cosmic ray. Repair puts it back.",
+    "Press Prove to run the official tests on the chip in front of you."
+  ],
+  "built": [
+    "Every part of the processor is described as two-input NAND gates and nothing else.",
+    "On load, the page turns the list of gates into WebAssembly. Gates are sorted by how far they are from the inputs and packed 32 at a time, so all of them can be worked out on every tick, one to three million times a second.",
+    "Slow motion uses a second simulator in which every gate takes one step to answer. It is why you can watch a carry walk down the adder.",
+    "The layout is real too. A placer puts 6,490 parts on a grid and a router lays 7,674 wires in two layers. Wires that want the same spot bid for it, round after round, until no two touch. A test then follows the drawn lines and checks that they join exactly what the circuit says, with no gaps and no shorts.",
+    "A part built by a visitor is laid out, wired and put into the processor in a fraction of a second. It only stays if the whole computer still passes all 46 tests.",
+    "The look comes from rubylith, the red film that early chips were cut from by hand on a light table."
+  ],
+  "stack": [
+    { "name": "WebAssembly", "why": "runs all 28,761 gates, written by the page itself as it loads" },
+    { "name": "WebGL 2", "why": "draws every wire and gate in the colour of its live value" },
+    { "name": "Canvas 2D and SVG", "why": "the lettering, the transistors, the atoms and the workshop" },
+    { "name": "Web Workers", "why": "keep the chip running while you zoom" },
+    { "name": "C, clang and lld", "why": "compile the games for the chip" },
+    { "name": "Plain JavaScript", "why": "no framework, no build step, no server, nothing sent anywhere" }
+  ],
+  "research": [
+    { "text": "One operation is enough for all of logic. That is why a single kind of gate can make a computer.", "source": "Henry M. Sheffer, A set of five independent postulates for Boolean algebras, 1913", "url": "https://www.ams.org/tran/1913-014-04/S0002-9947-1913-1500960-1/" },
+    { "text": "The chip obeys a published standard, not one invented for this page, so other people's programs and tests run on it.", "source": "The RISC-V Instruction Set Manual, RV32I", "url": "https://docs.riscv.org/reference/isa/unpriv/rv32.html" },
+    { "text": "The 46 tests in the Prove panel are the official ones, compiled without changes to the tests themselves.", "source": "riscv-tests, RISC-V International", "url": "https://github.com/riscv-software-src/riscv-tests" },
+    { "text": "The idea that a chip can be watched wire by wire in a browser.", "source": "Visual 6502", "url": "http://www.visual6502.org/" },
+    { "text": "How the wires find room: they bargain for it.", "source": "McMurchie and Ebeling, PathFinder, 1995", "url": "https://doi.org/10.1145/201310.201328" },
+    { "text": "How to zoom a very long way without losing the viewer.", "source": "van Wijk and Nuij, Smooth and efficient zooming and panning, 2003", "url": "https://doi.org/10.1109/INFVIS.2003.1249004" },
+    { "text": "Early chips were cut by hand from red film and then shrunk by photography.", "source": "Computer History Museum, Revolution", "url": "https://www.computerhistory.org/revolution/digital-logic/12/287" },
+    { "text": "The scale bar assumes gates 50 nanometres long, the size in chips made around 2003.", "source": "Intel press release, 2002", "url": "https://www.intel.com/pressroom/archive/releases/2002/20020813tech.htm" }
+  ],
+  "limits": [
+    "The 64 KB of memory and the screen sit outside the chip and are ordinary arrays, not gates.",
+    "It has no divide instruction, no interrupts and no reading across uneven addresses. One official test needs the last of these and is left out.",
+    "Wires are instant and a gate can drive any number of others. In real silicon both cost time and power.",
+    "It was never manufactured. The layout is for looking at, not for a factory.",
+    "Tested in Chrome, at laptop and phone sizes. Not yet tried in Safari or on a real phone."
+  ],
+  "know": [
+    "One kind of gate, copied 28,761 times, is a whole computer.",
+    "Memory is just two gates listening to each other.",
+    "A program is a list of numbers that flips switches."
+  ]
+}
